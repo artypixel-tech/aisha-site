@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', var(--font-sans), sans-serif;
+    background: #fff5f5;
+    color: #2d1b1b;
+    line-height: 1.6;
+  }
+
+  .booklet {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, #ff4757 0%, #c0392b 50%, #8B0000 100%);
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 32px 32px;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .cover-heart {
+    font-size: 72px;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.07); }
+    70% { transform: scale(1); }
+  }
+  .cover h1 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .cover h2 {
+    color: rgba(255,255,255,0.88);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .cover-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 28px 20px 20px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 12px;
+  }
+  .section-title .icon { font-size: 24px; }
+
+  /* WHAT IS */
+  .what-is-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(255,71,87,0.12);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .what-is-svg { flex-shrink: 0; }
+
+  /* STATS BAR */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .stat-num { font-size: 28px; font-weight: 900; }
+  .stat-label { font-size: 11px; font-weight: 700; color: #666; margin-top: 2px; }
+
+  /* SYMPTOMS */
+  .symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .symptom-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border-left: 4px solid #ff4757;
+  }
+  .symptom-icon { font-size: 28px; flex-shrink: 0; }
+  .symptom-title { font-weight: 800; font-size: 14px; color: #c0392b; }
+  .symptom-desc { font-size: 12px; color: #555; margin-top: 2px; }
+  .symptom-card.atypical { border-left-color: #ff6b35; }
+  .symptom-card.atypical .symptom-title { color: #d35400; }
+
+  .atypical-note {
+    background: #fff9f0;
+    border: 2px dashed #ff6b35;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #7d3a0a;
+  }
+  .atypical-note strong { color: #c0392b; }
+
+  /* RISK FACTORS */
+  .risks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .risk-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .risk-icon { font-size: 32px; flex-shrink: 0; }
+  .risk-title { font-weight: 800; font-size: 14px; }
+  .risk-desc { font-size: 12px; color: #555; }
+  .risk-card.red { border-top: 3px solid #ff4757; }
+  .risk-card.orange { border-top: 3px solid #ff6b35; }
+  .risk-card.purple { border-top: 3px solid #a55eea; }
+  .risk-card.blue { border-top: 3px solid #4a90e2; }
+
+  /* DIAGNOSTICS */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .diag-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .diag-card img-placeholder {
+    display: block;
+    width: 100%;
+    height: 80px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .diag-freq {
+    background: #f0f9ff;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    color: #1a6fa1;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .diag-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+  .diag-desc { font-size: 11px; color: #666; }
+
+  /* SOS */
+  .sos-box {
+    background: linear-gradient(135deg, #ff4757, #c0392b);
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .sos-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .sos-step {
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .sos-step .num { font-size: 28px; font-weight: 900; color: #fff; }
+  .sos-step .txt { font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 700; margin-top: 4px; }
+  .sos-step .ico { font-size: 26px; margin-bottom: 4px; }
+
+  /* PREVENTION */
+  .prev-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .prev-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  }
+  .prev-card .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .prev-card .head span { font-size: 24px; }
+  .prev-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  .prev-item::before { content: '✓'; color: #27ae60; font-weight: 900; flex-shrink: 0; }
+
+  /* CAT */
+  .cat-box {
+    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 16px 20px;
+    box-shadow: 0 4px 20px rgba(253,203,110,0.4);
+  }
+  .cat-text { font-size: 14px; color: #6b4226; font-weight: 600; }
+  .cat-text strong { color: #c0392b; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 12px;
+  }
+
+  /* SECTION COLORS */
+  .s-red { background: #fff5f5; }
+  .s-orange { background: #fff8f3; }
+  .s-blue { background: #f3f8ff; }
+  .s-green { background: #f3fff6; }
+  .s-purple { background: #fdf5ff; }
+
+  .t-red { background: #fff0f0; color: #c0392b; }
+  .t-orange { background: #fff3e8; color: #d35400; }
+  .t-blue { background: #e8f4fd; color: #1a6fa1; }
+  .t-green { background: #e8f8ee; color: #1a7a3c; }
+  .t-purple { background: #f3e8ff; color: #7b2fbe; }
+</style>
+</head>
+<body>
+<div class="booklet">
+
+<!-- COVER -->
+<div class="cover">
+  <span class="cover-heart">❤️</span>
+  <h1>Инфаркт миокарда у молодых</h1>
+  <h2>Всё, что важно знать — просто и наглядно</h2>
+  <div class="cover-badges">
+    <span class="badge">📚 Для школьников</span>
+    <span class="badge">🏥 Медицина</span>
+    <span class="badge">💪 Профилактика</span>
+  </div>
+</div>
+
+<!-- WHAT IS -->
+<div class="section s-red">
+  <div class="section-title t-red">
+    <span class="icon">❓</span> Что такое инфаркт миокарда?
+  </div>
+
+  <div class="what-is-card">
+    <svg class="what-is-svg" width="160" height="140" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Heart shape -->
+      <path d="M80 120 C80 120, 20 75, 20 45 C20 28, 35 18, 50 20 C62 22, 74 30, 80 38 C86 30, 98 22, 110 20 C125 18, 140 28, 140 45 C140 75, 80 120, 80 120Z" fill="#ffb3b3" stroke="#c0392b" stroke-width="2.5"/>
+      <!-- Block in artery -->
+      <rect x="95" y="40" width="22" height="14" rx="4" fill="#8B0000" opacity="0.85"/>
+      <text x="106" y="50" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">БЛОК</text>
+      <!-- Dead zone -->
+      <ellipse cx="108" cy="68" rx="18" ry="14" fill="#6B0000" opacity="0.5"/>
+      <!-- Arteries -->
+      <path d="M80 38 C80 38, 88 44, 95 50 C100 54, 103 60, 103 68" stroke="#e74c3c" stroke-width="2" fill="none"/>
+      <path d="M80 38 C80 38, 72 44, 65 50 C60 54, 55 60, 55 68" stroke="#e74c3c" stroke-width="2" fill="none"/>
+      <!-- X mark on dead zone -->
+      <text x="108" y="73" text-anchor="middle" font-size="14" fill="#fff" font-weight="900" opacity="0.9">✕</text>
+      <!-- Labels -->
+      <text x="28" y="90" font-size="9" fill="#c0392b" font-weight="700">Живая</text>
+      <text x="26" y="100" font-size="9" fill="#c0392b" font-weight="700">ткань</text>
+      <text x="115" y="95" font-size="9" fill="#8B0000" font-weight="700">Некроз</text>
+    </svg>
+    <div>
+      <p style="font-size:14px; font-weight:700; color:#c0392b; margin-bottom:8px;">Инфаркт = гибель клеток сердца</p>
+      <p style="font-size:13px; color:#333; margin-bottom:8px;">Когда артерия, питающая сердце, внезапно закупоривается — часть мышцы перестаёт получать кислород и умирает.</p>
+      <p style="font-size:13px; color:#555;">Раньше считалось, что это болезнь только пожилых. <strong style="color:#c0392b;">Но сегодня инфаркт встречается даже у подростков.</strong></p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" style="color:#ff4757;">⬆️ 2×</div>
+      <div class="stat-label">рост инфарктов у молодых за 20 лет</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#ff6b35;">18–35</div>
+      <div class="stat-label">возраст «молодого» инфаркта</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#a55eea;">30%</div>
+      <div class="stat-label">молодых пациентов — без явных факторов риска</div>
+    </div>
+  </div>
+</div>
+
+<!-- SYMPTOMS -->
+<div class="section s-orange">
+  <div class="section-title t-orange">
+    <span class="icon">⚠️</span> Симптомы: как распознать?
+  </div>
+
+  <div class="symptoms-grid">
+    <!-- Typical -->
+    <div class="symptom-card">
+      <span class="symptom-icon">💔</span>
+      <div>
+        <div class="symptom-title">Боль в груди</div>
+        <div class="symptom-desc">Сильная, давящая или жгучая. Ощущение «камня» на груди. Может отдавать в руку, плечо, шею</div>
+      </div>
+    </div>
+    <div class="symptom-card">
+      <span class="symptom-icon">😮‍💨</span>
+      <div>
+        <div class="symptom-title">Нехватка воздуха</div>
+        <div class="symptom-desc">Одышка даже в покое, невозможно сделать глубокий вдох</div>
+      </div>
+    </div>
+    <div class="symptom-card">
+      <span class="symptom-icon">🥶</span>
+      <div>
+        <div class="symptom-title">Холодный пот</div>
+        <div class="symptom-desc">Внезапное обильное потоотделение без причины, кожа бледная или серая</div>
+      </div>
+    </div>
+    <div class="symptom-card">
+      <span class="symptom-icon">😵</span>
+      <div>
+        <div class="symptom-title">Головокружение</div>
+        <div class="symptom-desc">Чувство слабости, возможна потеря сознания, сильное сердцебиение или перебои</div>
+      </div>
+    </div>
+    <!-- Atypical -->
+    <div class="symptom-card atypical">
+      <span class="symptom-icon">🤢</span>
+      <div>
+        <div class="symptom-title">Тошнота и рвота</div>
+        <div class="symptom-desc">У молодых инфаркт часто «маскируется» под отравление или гастрит</div>
+      </div>
+    </div>
+    <div class="symptom-card atypical">
+      <span class="symptom-icon">🫃</span>
+      <div>
+        <div class="symptom-title">Боль в животе</div>
+        <div class="symptom-desc">Боль в верхней части живота — атипичный признак, который легко спутать с другими болезнями</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="atypical-note">
+    <strong>⚠️ Важно!</strong> У молодых и женщин инфаркт часто протекает <strong>без боли в груди</strong> — только тошнота, боль в животе или слабость. Не игнорируй эти признаки!
+  </div>
+</div>
+
+<!-- RISK FACTORS -->
+<div class="section s-purple">
+  <div class="section-title t-purple">
+    <span class="icon">🎯</span> Факторы риска
+  </div>
+
+  <div class="risks-grid">
+    <div class="risk-card red">
+      <span class="risk-icon">🧬</span>
+      <div>
+        <div class="risk-title" style="color:#c0392b;">Наследственность</div>
+        <div class="risk-desc">Инфаркт у родственников до 55 лет — серьёзный сигнал. Гены влияют на холестерин и давление</div>
+      </div>
+    </div>
+    <div class="risk-card orange">
+      <span class="risk-icon">🩸</span>
+      <div>
+        <div class="risk-title" style="color:#d35400;">Высокое давление (АД)</div>
+        <div class="risk-desc">Норма: ниже 120/80. Постоянно высокое давление разрушает стенки сосудов</div>
+      </div>
+    </div>
+    <div class="risk-card orange">
+      <span class="risk-icon">⚖️</span>
+      <div>
+        <div class="risk-title" style="color:#d35400;">Ожирение</div>
+        <div class="risk-desc">Лишний вес повышает нагрузку на сердце и уровень «плохого» холестерина</div>
+      </div>
+    </div>
+    <div class="risk-card red">
+      <span class="risk-icon">🚬</span>
+      <div>
+        <div class="risk-title" style="color:#c0392b;">Курение и вейпы</div>
+        <div class="risk-desc">Никотин сужает сосуды и ускоряет образование тромбов. Даже 1–2 сигареты в день опасны</div>
+      </div>
+    </div>
+    <div class="risk-card purple">
+      <span class="risk-icon">⚡</span>
+      <div>
+        <div class="risk-title" style="color:#7b2fbe;">Энергетики</div>
+        <div class="risk-desc">Кофеин + таурин вызывают резкие скачки давления и аритмию. Особенно опасны при спорте</div>
+      </div>
+    </div>
+    <div class="risk-card purple">
+      <span class="risk-icon">💊</span>
+      <div>
+        <div class="risk-title" style="color:#7b2fbe;">Допинг и жиросжигатели</div>
+        <div class="risk-desc">Анаболики, жиросжигатели и «спортивные» стимуляторы — прямой путь к инфаркту в молодом возрасте</div>
+      </div>
+    </div>
+    <div class="risk-card blue">
+      <span class="risk-icon">🏋️</span>
+      <div>
+        <div class="risk-title" style="color:#1a6fa1;">Спортивные добавки</div>
+        <div class="risk-desc">Некоторые предтренировочные комплексы содержат стимуляторы, опасные для сердца</div>
+      </div>
+    </div>
+    <div class="risk-card blue">
+      <span class="risk-icon">😰</span>
+      <div>
+        <div class="risk-title" style="color:#1a6fa1;">Стресс и недосыпание</div>
+        <div class="risk-desc">Хронический стресс повышает уровень кортизола, что негативно влияет на сосуды</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGNOSTICS -->
+<div class="section s-blue">
+  <div class="section-title t-blue">
+    <span class="icon">🔬</span> Диагностика: что и как часто проверять?
+  </div>
+
+  <div class="diag-grid">
+    <!-- ECG -->
+    <div class="diag-card">
+      <!-- ECG illustration -->
+      <svg width="100%" height="80" viewBox="0 0 200 80" fill="none">
+        <rect width="200" height="80" rx="10" fill="#e8f4fd"/>
+        <!-- Grid lines -->
+        <line x1="0" y1="20" x2="200" y2="20" stroke="#b3d4f0" stroke-width="0.5"/>
+        <line x1="0" y1="40" x2="200" y2="40" stroke="#b3d4f0" stroke-width="0.5"/>
+        <line x1="0" y1="60" x2="200" y2="60" stroke="#b3d4f0" stroke-width="0.5"/>
+        <line x1="40" y1="0" x2="40" y2="80" stroke="#b3d4f0" stroke-width="0.5"/>
+        <line x1="80" y1="0" x2="80" y2="80" stroke="#b3d4f0" stroke-width="0.5"/>
+        <line x1="120" y1="0" x2="120" y2="80" stroke="#b3d4f0" stroke-width="0.5"/>
+        <line x1="160" y1="0" x2="160" y2="80" stroke="#b3d4f0" stroke-width="0.5"/>
+        <!-- ECG trace -->
+        <polyline points="0,40 15,40 20,38 25,40 30,40 35,15 40,65 45,40 55,40 60,38 65,40 70,40 75,15 80,65 85,40 95,40 100,38 105,40 110,40 115,15 120,65 125,40 140,40 145,38 150,40 155,40 160,15 165,65 170,40 185,40 190,38 195,40 200,40"
+          stroke="#1a6fa1" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        <text x="100" y="76" text-anchor="middle" font-size="9" fill="#1a6fa1" font-weight="700" font-family="Nunito, sans-serif">ЭКГ</text>
+      </svg>
+      <div class="diag-title">ЭКГ</div>
+      <div class="diag-desc">Записывает электрические сигналы сердца. Показывает ритм, признаки ишемии</div>
+      <div class="diag-freq">📅 1 раз в год при диспансеризации</div>
+    </div>
+
+    <!-- ECHO -->
+    <div class="diag-card">
+      <svg width="100%" height="80" viewBox="0 0 200 80" fill="none">
+        <rect width="200" height="80" rx="10" fill="#f3e8ff"/>
+        <!-- Ultrasound waves -->
+        <path d="M60 40 Q80 20 100 40 Q120 60 140 40" stroke="#9b59b6" stroke-width="2" fill="none"/>
+        <path d="M50 40 Q80 10 100 40 Q120 70 150 40" stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M40 40 Q80 0 100 40 Q120 80 160 40" stroke="#9b59b6" stroke-width="1" fill="none" opacity="0.3"/>
+        <!-- Heart silhouette -->
+        <path d="M100 55 C100 55, 82 46, 82 38 C82 33, 87 30, 91 31 C95 32, 99 35, 100 37 C101 35, 105 32, 109 31 C113 30, 118 33, 118 38 C118 46, 100 55, 100 55Z" fill="#c39bd3" opacity="0.7"/>
+        <text x="100" y="76" text-anchor="middle" font-size="9" fill="#7b2fbe" font-weight="700" font-family="Nunito, sans-serif">ЭхоКГ</text>
+      </svg>
+      <div class="diag-title">ЭхоКГ</div>
+      <div class="diag-desc">УЗИ сердца. Показывает структуру, клапаны, сократимость</div>
+      <div class="diag-freq">📅 При симптомах или раз в 3–5 лет при риске</div>
+    </div>
+
+    <!-- BP -->
+    <div class="diag-card">
+      <svg width="100%" height="80" viewBox="0 0 200 80" fill="none">
+        <rect width="200" height="80" rx="10" fill="#e8f8ee"/>
+        <!-- BP meter illustration -->
+        <!-- Cuff -->
+        <rect x="55" y="25" width="90" height="32" rx="8" fill="#a8d8a8" stroke="#27ae60" stroke-width="1.5"/>
+        <rect x="70" y="33" width="60" height="16" rx="4" fill="#27ae60" opacity="0.4"/>
+        <!-- Display -->
+        <rect x="75" y="36" width="50" height="12" rx="3" fill="#1a7a3c" opacity="0.85"/>
+        <text x="100" y="45" text-anchor="middle" font-size="9" fill="#fff" font-weight="900" font-family="Nunito, sans-serif">120/80</text>
+        <!-- Arrows on cuff indicating inflation -->
+        <line x1="55" y1="41" x2="40" y2="41" stroke="#27ae60" stroke-width="1.5"/>
+        <line x1="145" y1="41" x2="160" y2="41" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="100" y="76" text-anchor="middle" font-size="9" fill="#1a7a3c" font-weight="700" font-family="Nunito, sans-serif">Измерение АД</text>
+      </svg>
+      <div class="diag-title">Измерение АД</div>
+      <div class="diag-desc">Норма: ниже 120/80 мм рт. ст. Простой и важный показатель здоровья сосудов</div>
+      <div class="diag-freq">📅 Раз в месяц или при плохом самочувствии</div>
+    </div>
+  </div>
+
+  <!-- Blood tests note -->
+  <div style="background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,0.07);display:flex;gap:14px;align-items:center;">
+    <span style="font-size:32px;">🩸</span>
+    <div>
+      <div style="font-weight:800;font-size:14px;color:#1a6fa1;margin-bottom:4px;">Анализ крови на холестерин и сахар</div>
+      <div style="font-size:12px;color:#555;">Высокий «плохой» холестерин (ЛПНП) и сахар — главные «тихие убийцы» сосудов. Сдавать раз в год с 15 лет.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOS -->
+<div class="section" style="background:#fff5f5;">
+  <div class="section-title t-red">
+    <span class="icon">🚨</span> Что делать при подозрении на инфаркт?
+  </div>
+
+  <div class="sos-box">
+    <div style="font-size:16px;font-weight:900;margin-bottom:4px;">КАЖДАЯ МИНУТА НА СЧЕТУ!</div>
+    <div style="font-size:13px;opacity:0.9;">При инфаркте гибнет ~2 миллиона клеток сердца в минуту</div>
+
+    <div class="sos-steps">
+      <div class="sos-step">
+        <div class="ico">📞</div>
+        <div class="num">1</div>
+        <div class="txt">Вызови скорую 103 или 112</div>
+      </div>
+      <div class="sos-step">
+        <div class="ico">🛋️</div>
+        <div class="num">2</div>
+        <div class="txt">Уложи больного, расстегни одежду</div>
+      </div>
+      <div class="sos-step">
+        <div class="ico">🏃</div>
+        <div class="num">3</div>
+        <div class="txt">Не давай двигаться — жди врачей</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,0.07);">
+    <div style="font-weight:800;color:#c0392b;margin-bottom:8px;">❌ Не делай этого:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <div style="font-size:12px;color:#555;display:flex;gap:6px;"><span style="color:#e74c3c;">✗</span> Не давай еду и воду</div>
+      <div style="font-size:12px;color:#555;display:flex;gap:6px;"><span style="color:#e74c3c;">✗</span> Не оставляй одного</div>
+      <div style="font-size:12px;color:#555;display:flex;gap:6px;"><span style="color:#e74c3c;">✗</span> Не давай таблетки без врача</div>
+      <div style="font-size:12px;color:#555;display:flex;gap:6px;"><span style="color:#e74c3c;">✗</span> Не вези самостоятельно</div>
+    </div>
+  </div>
+</div>
+
+<!-- CAT -->
+<div class="cat-box">
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <!-- Cat body -->
+    <ellipse cx="40" cy="52" rx="24" ry="20" fill="#f0c987"/>
+    <!-- Head -->
+    <circle cx="40" cy="30" r="18" fill="#f0c987"/>
+    <!-- Ears -->
+    <path d="M24 18 L20 6 L32 16Z" fill="#f0c987"/>
+    <path d="M56 18 L60 6 L48 16Z" fill="#f0c987"/>
+    <!-- Ear inner -->
+    <path d="M25 17 L22 9 L31 16Z" fill="#f5a0a0"/>
+    <path d="M55 17 L58 9 L49 16Z" fill="#f5a0a0"/>
+    <!-- Eyes -->
+    <ellipse cx="33" cy="28" rx="4" ry="5" fill="#2d1b1b"/>
+    <ellipse cx="47" cy="28" rx="4" ry="5" fill="#2d1b1b"/>
+    <!-- Eye shine -->
+    <circle cx="31" cy="26" r="1.5" fill="white"/>
+    <circle cx="45" cy="26" r="1.5" fill="white"/>
+    <!-- Nose -->
+    <path d="M38 34 L40 36 L42 34 L40 32Z" fill="#f5a0a0"/>
+    <!-- Mouth -->
+    <path d="M36 37 Q40 40 44 37" stroke="#a0522d" stroke-width="1" fill="none"/>
+    <!-- Whiskers -->
+    <line x1="14" y1="32" x2="30" y2="34" stroke="#888" stroke-width="0.8"/>
+    <line x1="14" y1="36" x2="30" y2="36" stroke="#888" stroke-width="0.8"/>
+    <line x1="50" y1="34" x2="66" y2="32" stroke="#888" stroke-width="0.8"/>
+    <line x1="50" y1="36" x2="66" y2="36" stroke="#888" stroke-width="0.8"/>
+    <!-- Heart on chest -->
+    <path d="M40 58 C40 58, 34 54, 34 50 C34 48, 36 46, 38 47 C39 48, 40 49, 40 50 C40 49, 41 48, 42 47 C44 46, 46 48, 46 50 C46 54, 40 58, 40 58Z" fill="#ff6b6b"/>
+    <!-- Tail -->
+    <path d="M64 56 Q72 50 70 62 Q68 68 62 66" stroke="#f0c987" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="cat-text">
+    <div style="font-size:17px;font-weight:900;color:#8B4513;margin-bottom:6px;">😺 Котик говорит:</div>
+    <p>«Береги своё сердечко! <strong>Не пей энергетики, не кури и следи за давлением.</strong> Здоровое сердце — залог долгой и счастливой жизни. Мур!»</p>
+  </div>
+</div>
+
+<!-- PREVENTION -->
+<div class="section s-green">
+  <div class="section-title t-green">
+    <span class="icon">💚</span> Профилактика: как защитить своё сердце
+  </div>
+
+  <div class="prev-grid">
+    <div class="prev-card" style="border-top:3px solid #27ae60;">
+      <div class="head"><span>🏃‍♂️</span> Спорт и движение</div>
+      <div class="prev-item">30–60 мин умеренной нагрузки ежедневно</div>
+      <div class="prev-item">Плавание, велосипед, бег, танцы</div>
+      <div class="prev-item">Перед тренировкой — обследование у врача</div>
+      <div class="prev-item" style="color:#c0392b;">Без допинга и стимуляторов!</div>
+    </div>
+    <div class="prev-card" style="border-top:3px solid #f39c12;">
+      <div class="head"><span>🥗</span> Питание</div>
+      <div class="prev-item">Больше овощей, фруктов, рыбы</div>
+      <div class="prev-item">Меньше фастфуда, жирного, солёного</div>
+      <div class="prev-item">Воды 1,5–2 литра в день</div>
+      <div class="prev-item" style="color:#c0392b;">Нет энергетикам и газировке!</div>
+    </div>
+    <div class="prev-card" style="border-top:3px solid #3498db;">
+      <div class="head"><span>😴</span> Сон и стресс</div>
+      <div class="prev-item">Сон 8–9 часов для подростков</div>
+      <div class="prev-item">Учись справляться со стрессом</div>
+      <div class="prev-item">Прогулки, медитация, хобби</div>
+      <div class="prev-item">Ограничь время в соцсетях</div>
+    </div>
+    <div class="prev-card" style="border-top:3px solid #9b59b6;">
+      <div class="head"><span>🏥</span> Медконтроль</div>
+      <div class="prev-item">Ежегодная диспансеризация</div>
+      <div class="prev-item">ЭКГ и анализ холестерина с 15 лет</div>
+      <div class="prev-item">Измерение давления раз в месяц</div>
+      <div class="prev-item">При занятиях спортом — ЭхоКГ</div>
+    </div>
+  </div>
+
+  <!-- Healthy vs harmful -->
+  <div style="background:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,0.07);">
+    <div style="font-weight:800;font-size:14px;color:#333;margin-bottom:12px;text-align:center;">⚖️ Сравни свой день</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:#e8f8ee;border-radius:10px;padding:12px;">
+        <div style="font-weight:800;color:#27ae60;margin-bottom:6px;font-size:13px;">✅ Полезно</div>
+        <div style="font-size:12px;color:#1a7a3c;line-height:1.8;">🥦 Овощи и фрукты<br>🚶 Ходьба пешком<br>💧 Вода вместо газировки<br>😴 8–9 часов сна<br>📵 Без экранов перед сном</div>
+      </div>
+      <div style="background:#fff5f5;border-radius:10px;padding:12px;">
+        <div style="font-weight:800;color:#c0392b;margin-bottom:6px;font-size:13px;">❌ Вредно</div>
+        <div style="font-size:12px;color:#8B0000;line-height:1.8;">⚡ Энергетики и кофе<br>🚬 Курение и вейпы<br>🍔 Фастфуд каждый день<br>🛋️ Сидеть часами<br>💊 Добавки без врача</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="background:#fff;border-radius:14px;padding:14px 20px;max-width:500px;margin:0 auto 16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);">
+    <div style="font-weight:800;color:#c0392b;font-size:15px;">📞 При подозрении на инфаркт:</div>
+    <div style="font-size:20px;font-weight:900;color:#2d1b1b;margin:4px 0;">103 или 112</div>
+    <div style="font-size:12px;color:#666;">Вызывай немедленно — не жди!</div>
+  </div>
+  <p>Материал подготовлен в образовательных целях. При любых симптомах обратись к врачу.</p>
+  <p style="margin-top:4px;">❤️ Береги себя и своих близких</p>
+</div>
+
+</div>
+</body>
+</html>
